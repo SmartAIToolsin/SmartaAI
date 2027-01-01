@@ -948,3 +948,14 @@ html[lang="ta"] body { font-family: "Noto Sans Tamil", sans-serif; }
 
 /* Compact pagination */
 .pagination button { min-width: 44px; }
+
+/* Favorite heart */
+.fav-btn {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+    padding: 4px 8px;
+    line-height: 1;
+}
+.fav-btn:hover { transform: scale(1.15); }
