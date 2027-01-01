@@ -19,7 +19,8 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="tool-body"><p>${esc(t.description)}</p></div>
             <div class="tool-footer">
                 <div class="rating">${Number(esc(t.rating)) > 0 ? "⭐ " + Number(t.rating).toFixed(1) : "New"}</div>
-                <div class="card-buttons">
+                ${typeof heartButton === "function" ? heartButton(t.id) : ""}
+                    <div class="card-buttons">
                     <a href="tool.html?id=${encodeURIComponent(t.id)}" class="btn">Details</a>
                     <a href="${esc(t.website)}" target="_blank" rel="noopener noreferrer" class="visit-btn">Visit Website</a>
                 </div>
