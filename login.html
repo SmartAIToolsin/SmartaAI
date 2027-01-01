@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | SmartAITools</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-container">
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" class="logo-img" alt="SmartAITools">
+            <span>SmartAITools</span>
+        </a>
+    </div>
+</header>
+
+<section class="login-section">
+<div class="login-container">
+
+<h1>Welcome Back 👋</h1>
+<p>Login to your SmartAITools account</p>
+
+<form id="loginForm">
+    <input type="email" id="email" placeholder="Email Address" required autocomplete="email">
+    <input type="password" id="password" placeholder="Password" required autocomplete="current-password">
+    <button type="submit" class="btn login-btn">Login</button>
+</form>
+
+<p id="msg" class="auth-msg" role="alert"></p>
+
+<p class="login-links"><a href="#" id="forgotLink">Forgot Password?</a></p>
+<p class="login-links">Don't have an account? <a href="register.html">Register</a></p>
+<p class="login-links"><a href="index.html">← Back to Home</a></p>
+
+</div>
+</section>
+
+<script type="module">
+import { loginUser, resetPassword, friendlyError } from "./js/auth.js";
+
+const msg = document.getElementById("msg");
+const show = (text, ok = false) => {
+    msg.textContent = text;
+    msg.style.color = ok ? "#16a34a" : "#dc2626";
+};
+
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    show("Logging in...", true);
+    try {
+        await loginUser(
+            document.getElementById("email").value.trim(),
+            document.getElementById("password").value
+        );
+        location.href = "index.html";
+    } catch (err) {
+        show(friendlyError(err));
+    }
+});
+
+document.getElementById("forgotLink").addEventListener("click", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("email").value.trim();
+    if (!email) return show("Type your email above first, then click Forgot Password.");
+    try {
+        await resetPassword(email);
+        show("Password reset email sent. Check your inbox.", true);
+    } catch (err) {
+        show(friendlyError(err));
+    }
+});
+</script>
+
+<script src="js/i18n.js"></script>
+</body>
+</html>

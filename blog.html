@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog | SmartAITools</title>
+<link rel="icon" href="images/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-container">
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" class="logo-img" alt="SmartAITools">
+            <span>SmartAITools</span>
+        </a>
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="tools.html">AI Tools</a>
+            <a href="categories.html">Categories</a>
+            <a href="find-tool.html">Find a Tool</a>
+            <a href="usecases.html">Use Cases</a>
+            <a href="blog.html">Blog</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="header-actions">
+            <button id="themeBtn" class="icon-btn">🌙</button>
+            <a href="favorites.html" class="btn">❤️ Favorites</a>
+            <a href="login.html" class="btn" id="loginBtn">Login</a>
+            <a href="register.html" class="btn" id="registerBtn">Register</a>
+            <div id="userArea"></div>
+        </div>
+    </div>
+</header>
+
+<main class="container" style="padding:40px 20px;max-width:800px;">
+    <h1>SmartAITools Blog</h1>
+    <p>Practical guides to help you pick the right AI tool.</p>
+
+    <article class="tool-card" style="margin:20px 0;">
+        <h2>How to choose an AI tool</h2>
+        <p>Start with the task you need help with, such as writing, design, or coding. Then compare two or three tools in that category, try their free plans, and check that they fit your budget and privacy needs.</p>
+    </article>
+
+    <article class="tool-card" style="margin:20px 0;">
+        <h2>Free vs paid AI tools</h2>
+        <p>Many tools offer a free plan with usage limits. Free plans are good for testing. Paid plans usually add higher limits, faster results, and commercial use rights, so read the terms before you publish work made with them.</p>
+    </article>
+
+    <article class="tool-card" style="margin:20px 0;">
+        <h2>Using AI tools responsibly</h2>
+        <p>Always review AI output before you use it. Check facts, avoid sharing private or sensitive data with tools you have not read about, and credit sources when required.</p>
+    </article>
+</main>
+
+<script type="module" src="js/auth.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

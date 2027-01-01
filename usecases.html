@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Tools by Use Case | SmartAITools</title>
+<link rel="icon" href="images/favicon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-container">
+        <a href="index.html" class="logo">
+            <img src="images/logo.png" class="logo-img" alt="SmartAITools">
+            <span>SmartAITools</span>
+        </a>
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="tools.html">AI Tools</a>
+            <a href="find-tool.html">Find a Tool</a>
+            <a href="usecases.html">Use Cases</a>
+            <a href="categories.html">Categories</a>
+            <a href="blog.html">Blog</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="header-actions">
+            <button id="themeBtn" class="icon-btn">🌙</button>
+            <a href="favorites.html" class="btn">❤️ Favorites</a>
+            <a href="login.html" class="btn" id="loginBtn">Login</a>
+            <a href="register.html" class="btn" id="registerBtn">Register</a>
+            <div id="userArea"></div>
+        </div>
+    </div>
+</header>
+
+<main class="container" style="padding:40px 20px;">
+    <h1>AI Tools by Use Case</h1>
+    <p>Find tools grouped by what you need them for.</p>
+    <div id="sections"></div>
+</main>
+
+<script src="js/data.js"></script>
+<script>
+const USE_CASES = [
+    { id: "students", title: "🎓 For students", text: "Study help, research, and writing support.",
+      cats: ["Education AI", "Research AI", "Writing AI"] },
+    { id: "business", title: "🏪 For small businesses", text: "Marketing, sales, customers, money, and team tools.",
+      cats: ["Marketing AI", "Sales AI", "Customer Support AI", "Finance AI", "HR AI", "Productivity AI"] },
+    { id: "creators", title: "🎥 For content creators", text: "Make images, videos, music, and podcasts.",
+      cats: ["Image AI", "Video AI", "Audio AI", "Design AI"] },
+    { id: "developers", title: "👩‍💻 For developers", text: "Write, test, and deploy code faster.",
+      cats: ["Coding AI"] },
+    { id: "researchers", title: "🔬 For researchers", text: "Find papers, analyze data, and organize sources.",
+      cats: ["Research AI", "Analytics AI"] },
+    { id: "free", title: "💸 Free AI tools", text: "Tools with a free plan you can start with today.",
+      filter: t => String(t.pricing).toLowerCase().startsWith("free") }
+];
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const card = t => `
+    <article class="tool-card">
+        <div class="tool-header">
+            <img src="${esc(t.image)}" alt="${esc(t.name)}" loading="lazy" onerror="this.onerror=null;this.src='images/logo.png'">
+            <div class="tool-title"><h3>${esc(t.name)}</h3><div class="tool-category">${esc(t.category)}</div></div>
+        </div>
+        <div class="tool-body"><p>${esc(t.description)}</p></div>
+        <div class="tool-footer">
+            <div class="rating">${Number(t.rating) > 0 ? "⭐ " + esc(t.rating) : "New"}</div>
+            <div class="card-buttons">
+                <a href="tool.html?id=${encodeURIComponent(t.id)}" class="btn">Details</a>
+                <a href="${esc(t.website)}" target="_blank" rel="noopener noreferrer" class="visit-btn">Visit Website</a>
+            </div>
+        </div>
+    </article>`;
+
+document.getElementById("sections").innerHTML = USE_CASES.map(uc => {
+    let list = uc.filter
+        ? tools.filter(uc.filter)
+        : tools.filter(t => uc.cats.includes(t.category));
+    list = [...list].sort((a, b) => Number(b.rating) - Number(a.rating));
+    const shown = list.slice(0, 6);
+    const seeAll = uc.cats && uc.cats.length === 1
+        ? `tools.html?category=${encodeURIComponent(uc.cats[0])}`
+        : "tools.html";
+    return `
+        <section id="${uc.id}" style="margin:40px 0;">
+            <h2>${uc.title}</h2>
+            <p>${esc(uc.text)} (${list.length} tools)</p>
+            <div class="tools-grid">${shown.map(card).join("")}</div>
+            <p style="margin-top:16px;"><a href="${seeAll}" class="btn">See all</a></p>
+        </section>`;
+}).join("");
+</script>
+<script type="module" src="js/auth.js"></script>
+<script src="js/script.js"></script>
+<script src="js/i18n.js"></script>
+</body>
+</html>
