@@ -81,7 +81,17 @@ function renderHeader(user) {
     btn.className = "btn logout-btn";
     btn.textContent = "Logout";
     btn.addEventListener("click", async () => {
-        await logoutUser();
+        btn.disabled = true;
+        btn.textContent = "Logging out...";
+        try {
+            await supabase.auth.signOut();
+        } catch (err) {
+            console.error("Logout error:", err);
+        }
+        // Remove the saved login in this browser, even if the server call failed
+        Object.keys(localStorage)
+            .filter(key => key.startsWith("sb-"))
+            .forEach(key => localStorage.removeItem(key));
         location.href = "index.html";
     });
 
