@@ -10,16 +10,23 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 // Turn Supabase error messages into messages people can understand
 export function friendlyError(err) {
-    const msg = String(err?.message || "").toLowerCase();
+    const raw = String(err?.message || "");
+    const msg = raw.toLowerCase();
     if (msg.includes("invalid login credentials")) return "Wrong email or password.";
     if (msg.includes("already registered") || msg.includes("already been registered"))
         return "This email already has an account. Please log in.";
     if (msg.includes("password should be at least")) return "Password must be at least 6 characters.";
-    if (msg.includes("invalid email")) return "Please enter a valid email address.";
+    if (msg.includes("pwned") || msg.includes("breach") || msg.includes("weak") || msg.includes("common"))
+        return "This password is too common or weak. Please choose a stronger one, for example with letters, numbers and a symbol.";
+    if (msg.includes("invalid email") || msg.includes("email address") && msg.includes("invalid"))
+        return "Supabase did not accept this email address. Try a different email, such as a Gmail address.";
     if (msg.includes("email not confirmed")) return "Please confirm your email first. Check your inbox.";
     if (msg.includes("rate limit") || msg.includes("too many")) return "Too many attempts. Please wait a few minutes and try again.";
+    if (msg.includes("signups not allowed") || msg.includes("signup is disabled"))
+        return "New sign-ups are turned off. Turn on Email sign-ups in Supabase → Authentication → Providers.";
     if (msg.includes("failed to fetch") || msg.includes("network")) return "Network error. Check your connection.";
-    return "Something went wrong. Please try again.";
+    // Show the real message so it can be fixed, rather than a vague error
+    return raw ? "Sign-up failed: " + raw : "Something went wrong. Please try again.";
 }
 
 // Returns { session } - session is null when the user must confirm their email first
